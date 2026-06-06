@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The AI Playbook</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<style>
+  :root {
+    --bg:        #0d0d0d;
+    --card-bg:   #181818;
+    --card-border:#2a2a2a;
+    --orange:    #f97316;
+    --text:      #dcdcdc;
+    --muted:     #888;
+    --accent-bar:#f97316;
+    --rule:      #2e2e2e;
+    --code-bg:   #1e1e1e;
+    --tag-bg:    #252525;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    padding: 60px 0 100px;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── Cover ── */
+  .cover-logo {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  .cover-title {
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .cover-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  .cover-rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin-bottom: 36px;
+  }
+
+  /* ── Meta table (To / From / Re) ── */
+  .meta-table {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    row-gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .meta-label {
+    color: var(--orange);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .meta-value {
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  /* ── Lead paragraph ── */
+  .lead {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 56px;
+  }
+
+  /* ── Section card ── */
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--accent-bar);
+    border-radius: 6px;
+    padding: 32px 36px 28px;
+    margin-bottom: 36px;
+  }
+
+  .section-heading {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .section-heading .section-label {
+    color: var(--orange);
+    font-weight: 800;
+    margin-right: 10px;
+  }
+
+  /* ── Part / Chapter headings (outside cards) ── */
+  h1.part {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 56px 0 8px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+  }
+
+  h2.chapter {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 32px 0 12px;
+  }
+
+  h3.sub {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--orange);
+    margin: 22px 0 8px;
+    font-style: italic;
+  }
+
+  /* ── Prose ── */
+  p {
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  em { font-style: italic; }
+  strong { font-weight: 700; }
+
+  /* ── Key-value rows inside cards ── */
+  .kv {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .kv-key {
+    color: var(--orange);
+    font-weight: 700;
+    min-width: 140px;
+  }
+
+  .kv-val { color: var(--text); }
+
+  /* ── Bullet list ── */
+  ul.doc-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 16px;
+  }
+
+  ul.doc-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 7px;
+    padding-left: 4px;
+  }
+
+  ul.doc-list li::before {
+    content: '›';
+    color: var(--orange);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Inline tag / mono text ── */
+  .tag {
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-family: 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 12px;
+    border-radius: 3px;
+    padding: 1px 5px;
+  }
+
+  /* ── Evidence line ── */
+  .evidence {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .evidence strong {
+    color: var(--orange);
+    font-weight: 700;
+    margin-right: 8px;
+  }
+
+  .evidence .tag {
+    margin-right: 4px;
+  }
+
+  /* ── Workflow / pipeline chain ── */
+  .pipeline {
+    background: var(--code-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 5px;
+    padding: 18px 22px;
+    margin: 14px 0 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: #aaa;
+    line-height: 2;
+  }
+
+  .pipeline .step {
+    display: block;
+    color: var(--text);
+  }
+
+  .pipeline .arrow {
+    display: block;
+    color: var(--orange);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  /* ── Data table ── */
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 14px;
+  }
+
+  .doc-table th {
+    background: #222;
+    color: var(--orange);
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 14px;
+    border: 1px solid var(--card-border);
+  }
+
+  .doc-table td {
+    padding: 10px 14px;
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .doc-table tr:nth-child(even) td { background: #1c1c1c; }
+
+  /* ── Code blocks — override HLjs where needed ── */
+  pre {
+    margin: 14px 0 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+    border: 1px solid #2d2d2d;
+  }
+
+  pre code.hljs {
+    font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    padding: 18px 20px;
+    background: #1a1a1a !important;
+  }
+
+  /* language label above code block */
+  .code-wrap {
+    margin: 14px 0 20px;
+  }
+
+  .code-label {
+    display: inline-block;
+    background: var(--orange);
+    color: #000;
+    font-size: 10px;
+    font-weight: 800;
+    font-family: monospace;
+    letter-spacing: .5px;
+    padding: 2px 8px;
+    border-radius: 3px 3px 0 0;
+    text-transform: uppercase;
+    margin-bottom: -1px;
+  }
+
+  .code-wrap pre {
+    margin: 0;
+    border-top-left-radius: 0;
+  }
+
+  /* ── Note / callout ── */
+  .note {
+    background: #1e1e1e;
+    border-left: 3px solid var(--orange);
+    border-radius: 0 4px 4px 0;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-style: italic;
+    font-size: 14px;
+    color: #bbb;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 80px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── Section divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 48px 0 0;
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ COVER ══ -->
+  <div class="cover-logo">THE AI PLAYBOOK</div>
+  <div class="cover-title">A Practical Software Engineering Workflow for Building with LLMs</div>
+  <div class="cover-subtitle">Version 1.0</div>
+  <hr class="cover-rule"/>
+
+  <div class="meta-table">
+    <span class="meta-label">Author</span>
+    <span class="meta-value">Adeniyi Adebowale &mdash; <a href="mailto:niyi.py@gmail.com" style="color:var(--orange);text-decoration:none;">niyi.py@gmail.com</a></span>
+    <span class="meta-label">Audience</span>
+    <span class="meta-value">Software Engineers &amp; AI Practitioners</span>
+    <span class="meta-label">Re</span>
+    <span class="meta-value">Intent-First Development Workflow — Structured Guide</span>
+  </div>
+
+  <p class="lead">
+    This playbook documents a structured workflow for AI-assisted software engineering based on practical
+    experience building software with LLMs. The central philosophy is simple: <em>Prompts are not the source of
+    truth. Intent is.</em> Most failures in AI-assisted development occur because the model misunderstood the
+    desired outcome, not because it lacked coding ability.
+  </p>
+
+  <!-- ══ PART I ══ -->
+  <h1 class="part">Part I — Core Philosophy</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">01</span>Intent Over Prompts
+    </div>
+
+    <p>Traditional AI-assisted development looks like this:</p>
+    <div class="pipeline">
+      <span class="step">Problem</span>
+      <span class="arrow">↓</span>
+      <span class="step">Prompt</span>
+      <span class="arrow">↓</span>
+      <span class="step">Code</span>
+    </div>
+
+    <p>This workflow introduces several problems:</p>
+    <ul class="doc-list">
+      <li>Ambiguous requirements</li>
+      <li>Missing edge cases</li>
+      <li>Poor architecture decisions</li>
+      <li>Incomplete implementations</li>
+      <li>Specification drift</li>
+    </ul>
+
+    <p>Instead, we use:</p>
+    <div class="pipeline">
+      <span class="step">Problem</span>
+      <span class="arrow">↓</span>
+      <span class="step">Intent</span>
+      <span class="arrow">↓</span>
+      <span class="step">Structured Intent</span>
+      <span class="arrow">↓</span>
+      <span class="step">Prompt</span>
+      <span class="arrow">↓</span>
+      <span class="step">Code</span>
+      <span class="arrow">↓</span>
+      <span class="step">Validation Against Intent</span>
+    </div>
+
+    <p>Intent becomes the source of truth. Every generated artifact must map back to the original intent.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">02</span>Why Intent Matters
+    </div>
+
+    <p>Consider the following request:</p>
+    <div class="note">Implement user authentication.</div>
+
+    <p>Most models will generate: Login, Signup, Logout. However, they may miss:</p>
+    <ul class="doc-list">
+      <li>Email verification</li>
+      <li>Password reset</li>
+      <li>Session expiration</li>
+      <li>Role permissions</li>
+      <li>Rate limiting</li>
+      <li>Audit logging</li>
+      <li>MFA support</li>
+      <li>Security monitoring</li>
+    </ul>
+
+    <p>The generated solution may satisfy the prompt while failing the actual business objective. Intent helps eliminate these blind spots.</p>
+  </div>
+
+  <!-- ══ PART II ══ -->
+  <h1 class="part">Part II — The Intent Compiler Pattern</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">03</span>The Core Idea
+    </div>
+
+    <p>Humans are naturally good at expressing goals. LLMs are naturally good at expanding goals into detailed specifications. Instead of manually writing prompts, we compile intent into prompts.</p>
+
+    <div class="pipeline">
+      <span class="step">Human Requirement</span>
+      <span class="arrow">↓</span>
+      <span class="step">Intent Compiler</span>
+      <span class="arrow">↓</span>
+      <span class="step">XML Intent</span>
+      <span class="arrow">↓</span>
+      <span class="step">Prompt Generation</span>
+      <span class="arrow">↓</span>
+      <span class="step">Code Generation</span>
+      <span class="arrow">↓</span>
+      <span class="step">Intent Validation</span>
+    </div>
+
+    <p>This mirrors traditional software compilation:</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr><th>Traditional</th><th>Intent-First</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Source Code</td><td>Business Intent</td></tr>
+        <tr><td>Compiler</td><td>Intent Compiler</td></tr>
+        <tr><td>Machine Code</td><td>LLM Instructions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ PART III ══ -->
+  <h1 class="part">Part III — Why XML Instead of Plain Text</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">04</span>XML as an Intermediate Representation
+    </div>
+
+    <p>The purpose of XML is not to replace prompts. The purpose is to create a structured language that sits between human intent and AI generation.</p>
+
+    <h3 class="sub">Plain Text Example</h3>
+    <div class="code-wrap">
+      <span class="code-label">plaintext</span>
+      <pre><code class="language-plaintext">Implement authentication.
+Use NextAuth.
+Support password reset.
+Support email verification.</code></pre>
+    </div>
+
+    <h3 class="sub">XML Example</h3>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;feature&gt;
+  &lt;goal&gt;
+    Implement user authentication
+  &lt;/goal&gt;
+
+  &lt;requirements&gt;
+    &lt;requirement priority="high"&gt;
+      Password Reset
+    &lt;/requirement&gt;
+    &lt;requirement priority="high"&gt;
+      Email Verification
+    &lt;/requirement&gt;
+  &lt;/requirements&gt;
+
+  &lt;constraints&gt;
+    &lt;constraint&gt;
+      Use NextAuth
+    &lt;/constraint&gt;
+  &lt;/constraints&gt;
+&lt;/feature&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">05</span>Why XML Works Well
+    </div>
+
+    <h3 class="sub">Clear Semantic Boundaries</h3>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;goal&gt;&lt;/goal&gt;
+&lt;requirements&gt;&lt;/requirements&gt;
+&lt;constraints&gt;&lt;/constraints&gt;</code></pre>
+    </div>
+    <p>The model immediately understands what role each piece of information plays.</p>
+
+    <h3 class="sub">Metadata Support</h3>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;requirement priority="high"&gt;</code></pre>
+    </div>
+
+    <p>Attributes add valuable context. XML also supports:</p>
+    <ul class="doc-list">
+      <li>Hierarchical structure — nested information is easier for models to reason about</li>
+      <li>Deterministic parsing — XML can be parsed, validated, transformed, and versioned</li>
+      <li>Better context organisation — large prompts become significantly easier to manage</li>
+    </ul>
+
+    <div class="note">
+      XML often performs exceptionally well as a prompt intermediate representation because it provides strong structural cues,
+      hierarchy, metadata support, and semantic segmentation that LLMs can leverage effectively.
+    </div>
+  </div>
+
+  <!-- ══ PART IV ══ -->
+  <h1 class="part">Part IV — Context Layers</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">06</span>Separating Context into Layers
+    </div>
+
+    <p>One of the biggest mistakes developers make is putting all context into a single prompt. Instead, separate context into layers:</p>
+
+    <ul class="doc-list">
+      <li>Layer 1: Intent</li>
+      <li>Layer 2: Business Rules</li>
+      <li>Layer 3: Architecture</li>
+      <li>Layer 4: Codebase Structure</li>
+      <li>Layer 5: Task</li>
+    </ul>
+
+    <h3 class="sub">Example</h3>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;context&gt;
+
+  &lt;intent&gt;
+    Implement Authentication
+  &lt;/intent&gt;
+
+  &lt;business_rules&gt;
+    MFA required for admins
+  &lt;/business_rules&gt;
+
+  &lt;architecture&gt;
+    Next.js
+    PostgreSQL
+    Prisma
+  &lt;/architecture&gt;
+
+  &lt;codebase_structure&gt;
+    src/auth
+    src/api
+    src/ui
+  &lt;/codebase_structure&gt;
+
+  &lt;task&gt;
+    Create login endpoint
+  &lt;/task&gt;
+
+&lt;/context&gt;</code></pre>
+    </div>
+
+    <p>This dramatically improves prompt clarity.</p>
+  </div>
+
+  <!-- ══ PART V ══ -->
+  <h1 class="part">Part V — Project Knowledge Files</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">07</span>Why Context Files Matter
+    </div>
+    <p>LLMs cannot understand architecture they cannot see. Without project context, models hallucinate: nonexistent folders, incorrect imports, wrong architectural patterns, and duplicate services. To solve this, maintain project knowledge files.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">08</span>structure.md
+    </div>
+    <p>Contains every major file and folder in the codebase.</p>
+    <div class="code-wrap">
+      <span class="code-label">markdown</span>
+      <pre><code class="language-markdown">project/
+package.json
+tsconfig.json
+
+src/
+├── api/
+├── auth/
+├── services/
+├── ui/
+
+tests/</code></pre>
+    </div>
+    <p>Purpose: provides project awareness, prevents hallucinated file creation, guides implementation placement, and helps prompt generation.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">09</span>architecture.md
+    </div>
+    <p>Contains architectural decisions.</p>
+    <div class="code-wrap">
+      <span class="code-label">markdown</span>
+      <pre><code class="language-markdown"># Architecture
+
+Frontend:
+  - Next.js
+
+Backend:
+  - NestJS
+
+Database:
+  - PostgreSQL
+
+ORM:
+  - Prisma
+
+Authentication:
+  - NextAuth</code></pre>
+    </div>
+    <p>Purpose: preserve architectural consistency and prevent technology drift.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">10</span>conventions.md
+    </div>
+    <p>Contains coding standards.</p>
+    <div class="code-wrap">
+      <span class="code-label">markdown</span>
+      <pre><code class="language-markdown">Services:    PascalCase
+Hooks:       useCamelCase
+Components:  PascalCase
+API Routes:  kebab-case</code></pre>
+    </div>
+    <p>Purpose: ensures consistent code generation across the team.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">11</span>dependencies.md
+    </div>
+    <p>Lists approved libraries.</p>
+    <div class="code-wrap">
+      <span class="code-label">markdown</span>
+      <pre><code class="language-markdown">Allowed:
+  - Prisma
+  - Zod
+  - React Query
+
+Disallowed:
+  - Axios</code></pre>
+    </div>
+    <p>Purpose: prevent unnecessary or disallowed dependencies from being introduced.</p>
+  </div>
+
+  <!-- ══ PART VI ══ -->
+  <h1 class="part">Part VI — Intent Mapping</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">12</span>Mapping Solutions Back to Intent
+    </div>
+
+    <p>Every solution generated by an LLM should be mapped back to intent.</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr><th>Wrong Workflow</th><th>Better Workflow</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Prompt → Code</td>
+          <td>Intent → Requirements → Implementation → Validation</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Example</h3>
+    <p>Intent: <em>Users should securely access protected resources.</em></p>
+    <p>Possible requirements derived from this intent:</p>
+    <ul class="doc-list">
+      <li>Login</li>
+      <li>Registration</li>
+      <li>Email verification</li>
+      <li>Session handling</li>
+      <li>Password reset</li>
+      <li>MFA</li>
+      <li>Audit logs</li>
+    </ul>
+    <p>Without intent mapping, several of these may never be implemented.</p>
+  </div>
+
+  <!-- ══ PART VII ══ -->
+  <h1 class="part">Part VII — Gap Analysis Before Coding</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">13</span>Analyse Before You Generate
+    </div>
+
+    <table class="doc-table">
+      <thead>
+        <tr><th>Most Teams Do</th><th>Better Workflow</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Generate → Verify</td><td>Analyse → Generate → Verify</td></tr>
+      </tbody>
+    </table>
+
+    <p>Before coding, ask:</p>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;analysis&gt;
+  &lt;missing_requirements /&gt;
+  &lt;edge_cases /&gt;
+  &lt;security_concerns /&gt;
+  &lt;performance_concerns /&gt;
+  &lt;maintainability_concerns /&gt;
+&lt;/analysis&gt;</code></pre>
+    </div>
+
+    <h3 class="sub">Example — File Upload Feature</h3>
+    <p>A naive prompt: <em>"Upload files"</em></p>
+    <p>Gap Analysis reveals:</p>
+    <ul class="doc-list">
+      <li><strong>Security</strong> — malware scanning, MIME validation</li>
+      <li><strong>Performance</strong> — large file handling, streaming uploads</li>
+      <li><strong>Edge Cases</strong> — interrupted uploads, duplicate files</li>
+    </ul>
+    <p>Without analysis, these are often missed entirely.</p>
+  </div>
+
+  <!-- ══ PART VIII ══ -->
+  <h1 class="part">Part VIII — Prompt Generation Strategy</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">14</span>Prompts Should Be Generated
+    </div>
+    <p>Instead of manually writing prompts, use a structured generation approach:</p>
+
+    <div class="pipeline">
+      <span class="step">Human</span>
+      <span class="arrow">↓</span>
+      <span class="step">Intent</span>
+      <span class="arrow">↓</span>
+      <span class="step">Structured XML</span>
+      <span class="arrow">↓</span>
+      <span class="step">Prompt</span>
+    </div>
+
+    <p>The prompt becomes a <em>generated artifact</em>. This increases consistency and quality across the entire development process.</p>
+  </div>
+
+  <!-- ══ PART IX ══ -->
+  <h1 class="part">Part IX — Recommended Workflow</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">Step 1</span>Capture Business Intent
+    </div>
+    <div class="note">Allow customers to purchase subscriptions.</div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">Step 2</span>Convert Intent to XML
+    </div>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;intent&gt;
+
+  &lt;goal&gt;
+    Subscription Purchasing
+  &lt;/goal&gt;
+
+  &lt;requirements&gt;
+    &lt;requirement&gt;Monthly plans&lt;/requirement&gt;
+    &lt;requirement&gt;Annual plans&lt;/requirement&gt;
+    &lt;requirement&gt;Billing history&lt;/requirement&gt;
+  &lt;/requirements&gt;
+
+&lt;/intent&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">Step 3</span>Attach Context Layers
+    </div>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;context&gt;
+  &lt;architecture /&gt;
+  &lt;structure /&gt;
+  &lt;conventions /&gt;
+  &lt;dependencies /&gt;
+&lt;/context&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">Step 4</span>Run Gap Analysis
+    </div>
+    <div class="code-wrap">
+      <span class="code-label">xml</span>
+      <pre><code class="language-xml">&lt;analysis&gt;
+  &lt;edge_cases /&gt;
+  &lt;security /&gt;
+  &lt;performance /&gt;
+&lt;/analysis&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">Step 5</span>Generate Implementation Prompt
+    </div>
+    <p>The model now has all the context it needs:</p>
+    <ul class="doc-list">
+      <li>Intent</li>
+      <li>Context</li>
+      <li>Architecture</li>
+      <li>Constraints</li>
+      <li>Risks</li>
+    </ul>
+    <p>...instead of a vague requirement.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">Step 6</span>Generate Code
+    </div>
+    <p>With the enriched prompt in place, generate the implementation. The AI now has sufficient structured context to produce high-quality, production-aligned code.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">Step 7</span>Validate Against Intent
+    </div>
+    <div class="note">Which requirements remain unsatisfied?</div>
+  </div>
+
+  <!-- ══ PART X ══ -->
+  <h1 class="part">Part X — Advanced Patterns</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">15</span>Intent-to-Test Generation
+    </div>
+    <p>Generate tests directly from intent.</p>
+    <div class="pipeline">
+      <span class="step">Intent</span>
+      <span class="arrow">↓</span>
+      <span class="step">Acceptance Criteria</span>
+      <span class="arrow">↓</span>
+      <span class="step">Test Cases</span>
+    </div>
+    <p>Benefits: better coverage and reduced regressions.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">16</span>Intent-to-Architecture Generation
+    </div>
+    <p>Generate architecture before implementation.</p>
+    <div class="pipeline">
+      <span class="step">Intent</span>
+      <span class="arrow">↓</span>
+      <span class="step">Architecture</span>
+      <span class="arrow">↓</span>
+      <span class="step">Implementation</span>
+    </div>
+    <p>Benefits: better scalability and better system design.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">17</span>Prompt Versioning
+    </div>
+    <p>Store prompts like source code.</p>
+    <div class="code-wrap">
+      <span class="code-label">filesystem</span>
+      <pre><code class="language-plaintext">prompts/
+├── v1.xml
+├── v2.xml
+└── v3.xml</code></pre>
+    </div>
+    <p>Benefits: reproducibility, auditability, and team collaboration.</p>
+  </div>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">18</span>Context Compression
+    </div>
+    <p>Large projects exceed context windows. Maintain summarised context files instead of sending entire repositories.</p>
+    <div class="code-wrap">
+      <span class="code-label">filesystem</span>
+      <pre><code class="language-plaintext">context/
+├── structure.md
+├── architecture.md
+├── conventions.md
+└── roadmap.md</code></pre>
+    </div>
+  </div>
+
+  <!-- ══ MODEL SELECTION ══ -->
+  <h1 class="part">Model Selection Principles</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">19</span>Choosing the Right Model
+    </div>
+
+    <p>The best model for intent conversion is not necessarily the best model for coding. When evaluating models for Intent Compilation, prioritise:</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr><th>Criterion</th><th>Why It Matters</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Instruction Following</td><td>Intent compilation is instruction-heavy</td></tr>
+        <tr><td>Long Context Handling</td><td>Full project context can be large</td></tr>
+        <tr><td>Structured Output Reliability</td><td>XML must be well-formed</td></tr>
+        <tr><td>XML Consistency</td><td>Downstream parsers depend on it</td></tr>
+        <tr><td>Low Hallucination Rate</td><td>Architecture errors compound</td></tr>
+        <tr><td>Architecture Reasoning</td><td>Must understand system constraints</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      Avoid permanently labelling any model as "the best." Model capabilities evolve rapidly.
+      Instead, maintain benchmark-driven evaluations and periodically reassess model performance.
+    </div>
+  </div>
+
+  <!-- ══ FINAL PRINCIPLE ══ -->
+  <h1 class="part">Final Principle</h1>
+
+  <div class="section-card">
+    <div class="section-heading">
+      <span class="section-label">∞</span>Intent Is the Primary Artifact
+    </div>
+
+    <p>The biggest shift in AI-assisted software engineering is understanding that prompts are not the primary artifact. Intent is.</p>
+
+    <p>The future workflow is not:</p>
+    <div class="pipeline">
+      <span class="step">Human</span>
+      <span class="arrow">↓</span>
+      <span class="step">Prompt</span>
+      <span class="arrow">↓</span>
+      <span class="step">Code</span>
+    </div>
+
+    <p>The future workflow is:</p>
+    <div class="pipeline">
+      <span class="step">Human</span>
+      <span class="arrow">↓</span>
+      <span class="step">Intent</span>
+      <span class="arrow">↓</span>
+      <span class="step">Intent Compiler</span>
+      <span class="arrow">↓</span>
+      <span class="step">Structured Context</span>
+      <span class="arrow">↓</span>
+      <span class="step">Prompt</span>
+      <span class="arrow">↓</span>
+      <span class="step">Code</span>
+      <span class="arrow">↓</span>
+      <span class="step">Validation</span>
+    </div>
+
+    <div class="note">
+      When intent becomes the source of truth, AI systems become more predictable, more maintainable,
+      and significantly more effective at producing production-ready software.
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <span>The AI Playbook</span>
+    <span>Version 1.0</span>
+  </div>
+
+</div>
+</body>
+</html>
